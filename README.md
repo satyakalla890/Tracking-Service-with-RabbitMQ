@@ -42,6 +42,7 @@ This project implements a robust, decoupled backend system for tracking user act
 3. The services will be available at:
    - **Producer API**: `http://localhost:8000`
    - **Consumer API**: `http://localhost:8001`
+   - **PostgreSQL**: `localhost:5433` (Internal: 5432)
    - **RabbitMQ Management UI**: `http://localhost:15672` (User/Pass: guest/guest)
 
 ### API Endpoints
@@ -97,11 +98,17 @@ cd consumer-service
 mvn test
 ```
 
-### Integration Tests (via Docker Compose)
+### Integration Tests (End-to-End)
+A comprehensive test script is provided in the `tests` directory to verify the entire pipeline:
 ```bash
-docker-compose exec producer-service mvn test
-docker-compose exec consumer-service mvn test
+sh ./tests/test_flow.sh
 ```
+This script:
+1. Verifies the health status of both services.
+2. Checks the initial record count in PostgreSQL.
+3. Sends a test event to the Producer API.
+4. Waits for asynchronous processing.
+5. Verifies that the record has been persisted in the database.
 
 ## Resilience and Best Practices
 
