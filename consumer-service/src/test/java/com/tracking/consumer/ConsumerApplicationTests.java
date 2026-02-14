@@ -7,6 +7,7 @@ import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import javax.sql.DataSource;
 
 @SpringBootTest
+@org.springframework.test.context.ActiveProfiles("test")
 class ConsumerApplicationTests {
 
     @MockBean
