@@ -9,13 +9,12 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/v1/events")
 @RequiredArgsConstructor
 public class TrackingController {
 
     private final EventProducerService producerService;
 
-    @PostMapping("/track")
+    @PostMapping("/api/v1/events/track")
     public ResponseEntity<String> trackEvent(@Valid @RequestBody UserActivityEvent event) {
         producerService.sendEvent(event);
         return ResponseEntity.status(HttpStatus.ACCEPTED).body("Event received and enqueued");
