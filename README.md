@@ -99,7 +99,14 @@ mvn test
 ```
 
 ### Integration Tests (End-to-End)
-A comprehensive test script is provided in the `tests` directory to verify the entire pipeline:
+A comprehensive test script is provided in the `tests` directory to verify the entire pipeline.
+
+**For PowerShell (Windows):**
+```powershell
+.\tests\test_flow.ps1
+```
+
+**For Bash (Linux/Git Bash/macOS):**
 ```bash
 sh ./tests/test_flow.sh
 ```
